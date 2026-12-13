@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KNOCKSSTUDiOS | HOLLYWOOD MOTiON PiCTURES</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Saira:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cyan: #00E5FF;
+            --orange: #FF6A00;
+            --bg-dark: #020202;
+            --text-main: #F5F5F5;
+        }
+        body, html { margin: 0; padding: 0; width: 100%; overflow-x: hidden; background: var(--bg-dark); color: var(--text-main); font-family: 'Saira', sans-serif; scroll-behavior: smooth; }
+        
+        /* SHUFFLE VIDEO BACKGROUND */
+        #video-bg {
+            position: fixed; inset: 0; width: 100vw; height: 100vh;
+            object-fit: cover; z-index: 1; opacity: 0.35; filter: contrast(1.2) brightness(0.7);
+            transition: opacity 1s ease-in-out;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative; height: 100vh; width: 100vw; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 10; text-align: center;
+        }
+
+        /* SVG Liquid Glass Text - EXACT SPELLING */
+        .title-svg { width: 95vw; height: 35vh; filter: drop-shadow(0px 0px 40px rgba(0,229,255,0.4)); }
+        .title-svg text {
+            font-family: 'Archivo Black', sans-serif; font-size: 10vw; text-transform: uppercase;
+            fill: url(#glassGradient); stroke: rgba(255, 255, 255, 0.3); stroke-width: 1.5px; letter-spacing: 0.02em;
+        }
+        .lowercase-i { text-transform: lowercase; font-size: 10.5vw; }
+
+        .sub-title {
+            font-family: 'Archivo Black', sans-serif; font-size: 1.5rem; letter-spacing: 0.8em; color: var(--cyan);
+            margin-top: 20px; text-shadow: 0 0 20px var(--cyan); text-transform: uppercase;
+        }
+        
+        /* FULL TILES - MASONRY STYLE */
+        .tile-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 0; width: 100vw; position: relative; z-index: 20;
+            background: #000; border-top: 1px solid rgba(0,229,255,0.2);
+        }
+
+        .tile {
+            position: relative; height: 60vh; overflow: hidden; border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer; group;
+        }
+        .tile img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease, filter 0.8s ease;
+            filter: brightness(0.6) contrast(1.2);
+        }
+        .tile:hover img { transform: scale(1.05); filter: brightness(1) contrast(1); }
+        
+        .tile-content {
+            position: absolute; inset: 0; padding: 40px; display: flex; flex-direction: column;
+            justify-content: flex-end; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            pointer-events: none;
+        }
+        .tile-title { font-family: 'Archivo Black'; font-size: 2rem; margin: 0 0 10px 0; color: #fff; text-transform: uppercase; }
+        .tile-desc { font-size: 1rem; color: var(--cyan); font-family: monospace; letter-spacing: 0.1em; }
+
+        /* Section Headers */
+        .section-header { font-family: 'Archivo Black'; font-size: 3rem; text-transform: uppercase; margin: 80px 0 40px 5vw; color: #fff; }
+        
+        /* Animations */
+        @keyframes glitch { 
+            0% { transform: translate(0); } 
+            20% { transform: translate(-2px, 2px); } 
+            40% { transform: translate(-2px, -2px); } 
+            60% { transform: translate(2px, 2px); } 
+            80% { transform: translate(2px, -2px); } 
+            100% { transform: translate(0); } 
+        }
+        .glitch-hover:hover { animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite; }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- BACKGROUND SHUFFLE VIDEO -->
+    <video id="video-bg" autoplay muted loop playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-white-lines-31755-large.mp4" type="video/mp4">
+    </video>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <svg class="title-svg">
+            <defs>
+                <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,1)" />
+                    <stop offset="40%" stop-color="rgba(200,240,255,0.7)" />
+                    <stop offset="50%" stop-color="rgba(255,255,255,0.1)" />
+                    <stop offset="80%" stop-color="rgba(0,229,255,0.5)" />
+                    <stop offset="100%" stop-color="rgba(255,255,255,0.9)" />
+                </linearGradient>
+                <filter id="liquid">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.015 0.05" numOctaves="1" result="noise">
+                        <animate attributeName="baseFrequency" dur="10s" values="0.015 0.05;0.05 0.015;0.015 0.05" repeatCount="indefinite"/>
+                    </feTurbulence>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+            </defs>
+            <text x="50%" y="60%" text-anchor="middle" filter="url(#liquid)">
+                KNOCKSSTUD<tspan class="lowercase-i">i</tspan>OS
+            </text>
+        </svg>
+        <div class="sub-title">MOTiON PiCTURES</div>
+    </div>
+
+    <!-- FULL TILES: THE 3 GALLERIES (REALISM & VFX) -->
+    <h2 class="section-header">STUDIO REALISM</h2>
+    <div class="tile-grid">
+        <!-- Tile 1 -->
+        <div class="tile glitch-hover">
+            <img src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?q=80&w=1000&auto=format&fit=crop" alt="Realism 1">
+            <div class="tile-content">
+                <h3 class="tile-title">REAL-TIME RAY TRACING</h3>
+                <p class="tile-desc">OPTICAL SHADERS • 120 FPS</p>
+            </div>
+        </div>
+        <!-- Tile 2 -->
+        <div class="tile glitch-hover">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1000&auto=format&fit=crop" alt="Realism 2">
+            <div class="tile-content">
+                <h3 class="tile-title">LIQUID METAL PHYSICS</h3>
+                <p class="tile-desc">PARTICLE ARRAYS • HDR</p>
+            </div>
+        </div>
+        <!-- Tile 3 -->
+        <div class="tile glitch-hover">
+            <img src="https://images.unsplash.com/photo-1535295972055-1c762f4483e5?q=80&w=1000&auto=format&fit=crop" alt="Realism 3">
+            <div class="tile-content">
+                <h3 class="tile-title">CINEMATIC DEPTH OF FIELD</h3>
+                <p class="tile-desc">8K RESOLUTION • ANIMORPHIC</p>
+            </div>
+        </div>
+        <!-- Tile 4 -->
+        <div class="tile glitch-hover">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=1000&auto=format&fit=crop" alt="Realism 4">
+            <div class="tile-content">
+                <h3 class="tile-title">NEURAL FACE MAPPING</h3>
+                <p class="tile-desc">AI RECONSTRUCTION • LIVE</p>
+            </div>
+        </div>
+        <!-- Tile 5 -->
+        <div class="tile glitch-hover">
+            <img src="https://images.unsplash.com/photo-1557672172-298e090bd0f1?q=80&w=1000&auto=format&fit=crop" alt="Realism 5">
+            <div class="tile-content">
+                <h3 class="tile-title">VOLUMETRIC LIGHTING</h3>
+                <p class="tile-desc">GLOBAL ILLUMINATION • VFX</p>
+            </div>
+        </div>
+        <!-- Tile 6 -->
+        <div class="tile glitch-hover">
+            <img src="https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1000&auto=format&fit=crop" alt="Realism 6">
+            <div class="tile-content">
+                <h3 class="tile-title">TEXTURE & SURFACE DETAIL</h3>
+                <p class="tile-desc">PBR MATERIALS • 16K</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ECOSYSTEM FULL TILES -->
+    <h2 class="section-header">THE ECOSYSTEM</h2>
+    <div class="tile-grid">
+        <div class="tile glitch-hover" style="height: 40vh; background: #050505; border: 1px solid #111;">
+            <div class="tile-content">
+                <h3 class="tile-title">KNOCKS INK & CUSTOMZ</h3>
+                <p class="tile-desc">BESPOKE MERCHANDISE & PRINT ON DEMAND</p>
+            </div>
+        </div>
+        <div class="tile glitch-hover" style="height: 40vh; background: #050505; border: 1px solid #111;">
+            <div class="tile-content">
+                <h3 class="tile-title">RENDER & CODING SCHOOL</h3>
+                <p class="tile-desc">MASTER THE ARCHITECTURE</p>
+            </div>
+        </div>
+        <div class="tile glitch-hover" style="height: 40vh; background: #050505; border: 1px solid #111;">
+            <div class="tile-content">
+                <h3 class="tile-title">AIR RADIO</h3>
+                <p class="tile-desc">LIVE AUDIO STREAMS & SOUNDSCAPES</p>
+            </div>
+        </div>
+        <div class="tile glitch-hover" style="height: 40vh; background: #050505; border: 1px solid #111;">
+            <div class="tile-content">
+                <h3 class="tile-title">AWARDS & BADGES</h3>
+                <p class="tile-desc">UNLOCK TIERS AS YOU CREATE</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+
+        // Background Video Shuffle Logic
+        const videos = [
+            "https://assets.mixkit.co/videos/preview/mixkit-abstract-technology-white-lines-31755-large.mp4",
+            "https://assets.mixkit.co/videos/preview/mixkit-stars-in-space-background-1610-large.mp4",
+            "https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-990-large.mp4"
+        ];
+        let currentVideo = 0;
+        const videoElement = document.getElementById('video-bg');
+        
+        videoElement.addEventListener('ended', () => {
+            currentVideo = (currentVideo + 1) % videos.length;
+            videoElement.src = videos[currentVideo];
+            videoElement.play();
+        });
+
+        // 3D Canvas Engine
+        const container = document.createElement('div');
+        container.style.cssText = 'position:fixed; inset:0; z-index:2; pointer-events:none;';
+        document.body.appendChild(container);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x000000, 0.0015);
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, 0.1);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const panoGeo = new THREE.SphereGeometry(100, 64, 64);
+        const panoMat = new THREE.ShaderMaterial({
+            side: THREE.BackSide,
+            uniforms: { time: { value: 0 } },
+            vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+            fragmentShader: `
+                varying vec2 vUv;
+                uniform float time;
+                void main() {
+                    vec3 color1 = vec3(0.0, 0.01, 0.02); 
+                    vec3 color2 = vec3(0.02, 0.0, 0.01); 
+                    float noise = fract(sin(dot(vUv, vec2(12.9898, 78.233))) * 43758.5453);
+                    float pulse = sin(vUv.x * 10.0 + time * 0.2) * 0.5 + 0.5;
+                    vec3 finalColor = mix(color1, color2, pulse * noise);
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `
+        });
+        scene.add(new THREE.Mesh(panoGeo, panoMat));
+
+        const geometry = new THREE.TorusKnotGeometry(1.5, 0.4, 256, 64, 2, 3);
+        const material = new THREE.MeshPhysicalMaterial({ 
+            color: 0xffffff, metalness: 0.9, roughness: 0.1, transmission: 0.8, thickness: 1.0, ior: 1.5, clearcoat: 1.0
+        });
+        const glassObject = new THREE.Mesh(geometry, material);
+        glassObject.position.set(0, 0, -5);
+        scene.add(glassObject);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+        const light1 = new THREE.PointLight(0x00e5ff, 50, 100); light1.position.set(10, 10, 10); scene.add(light1);
+        const light2 = new THREE.PointLight(0xff6a00, 50, 100); light2.position.set(-10, -10, 10); scene.add(light2);
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+            panoMat.uniforms.time.value = time;
+
+            glassObject.rotation.x = time * 0.2 + (mouseY * 0.5);
+            glassObject.rotation.y = time * 0.3 + (mouseX * 0.5);
+            
+            const scrollY = window.scrollY;
+            const scale = Math.max(0.1, 1 - (scrollY / window.innerHeight) * 0.5);
+            glassObject.scale.set(scale, scale, scale);
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
