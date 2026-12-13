@@ -12,5 +12,13 @@
     "@capacitor/android": "^9.2.0",
     "@capacitor/cli": "^9.2.0",
     "@capacitor/core": "^9.2.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KNOCKSSTUDiOS/aura-spatial-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KNOCKSSTUDiOS/aura-spatial-studio/issues"
+  },
+  "homepage": "https://github.com/KNOCKSSTUDiOS/aura-spatial-studio#readme"
 }
